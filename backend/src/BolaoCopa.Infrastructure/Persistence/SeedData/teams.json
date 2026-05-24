@@ -1,82 +1,102 @@
 [
   {
-    "name": "Argentina",
-    "code": "ARG",
-    "flagUrl": "https://flagcdn.com/w320/ar.png"
+    "name": "Athletico-PR",
+    "code": "CAP",
+    "flagUrl": "https://placehold.co/80x64/059669/ffffff?text=CAP"
   },
   {
-    "name": "Brazil",
-    "code": "BRA",
-    "flagUrl": "https://flagcdn.com/w320/br.png"
+    "name": "Atletico-MG",
+    "code": "CAM",
+    "flagUrl": "https://placehold.co/80x64/059669/ffffff?text=CAM"
   },
   {
-    "name": "Canada",
-    "code": "CAN",
-    "flagUrl": "https://flagcdn.com/w320/ca.png"
+    "name": "Bahia",
+    "code": "BAH",
+    "flagUrl": "https://placehold.co/80x64/059669/ffffff?text=BAH"
   },
   {
-    "name": "England",
-    "code": "ENG",
-    "flagUrl": "https://flagcdn.com/w320/gb-eng.png"
+    "name": "Botafogo",
+    "code": "BOT",
+    "flagUrl": "https://placehold.co/80x64/059669/ffffff?text=BOT"
   },
   {
-    "name": "France",
-    "code": "FRA",
-    "flagUrl": "https://flagcdn.com/w320/fr.png"
+    "name": "Chapecoense",
+    "code": "CHA",
+    "flagUrl": "https://placehold.co/80x64/059669/ffffff?text=CHA"
   },
   {
-    "name": "Germany",
-    "code": "GER",
-    "flagUrl": "https://flagcdn.com/w320/de.png"
+    "name": "Corinthians",
+    "code": "COR",
+    "flagUrl": "https://placehold.co/80x64/059669/ffffff?text=COR"
   },
   {
-    "name": "Italy",
-    "code": "ITA",
-    "flagUrl": "https://flagcdn.com/w320/it.png"
+    "name": "Coritiba",
+    "code": "CFC",
+    "flagUrl": "https://placehold.co/80x64/059669/ffffff?text=CFC"
   },
   {
-    "name": "Japan",
-    "code": "JPN",
-    "flagUrl": "https://flagcdn.com/w320/jp.png"
+    "name": "Cruzeiro",
+    "code": "CRU",
+    "flagUrl": "https://placehold.co/80x64/059669/ffffff?text=CRU"
   },
   {
-    "name": "Mexico",
-    "code": "MEX",
-    "flagUrl": "https://flagcdn.com/w320/mx.png"
+    "name": "Flamengo",
+    "code": "FLA",
+    "flagUrl": "https://placehold.co/80x64/059669/ffffff?text=FLA"
   },
   {
-    "name": "Morocco",
-    "code": "MAR",
-    "flagUrl": "https://flagcdn.com/w320/ma.png"
+    "name": "Fluminense",
+    "code": "FLU",
+    "flagUrl": "https://placehold.co/80x64/059669/ffffff?text=FLU"
   },
   {
-    "name": "Netherlands",
-    "code": "NED",
-    "flagUrl": "https://flagcdn.com/w320/nl.png"
+    "name": "Gremio",
+    "code": "GRE",
+    "flagUrl": "https://placehold.co/80x64/059669/ffffff?text=GRE"
   },
   {
-    "name": "Portugal",
-    "code": "POR",
-    "flagUrl": "https://flagcdn.com/w320/pt.png"
+    "name": "Internacional",
+    "code": "INT",
+    "flagUrl": "https://placehold.co/80x64/059669/ffffff?text=INT"
   },
   {
-    "name": "Senegal",
-    "code": "SEN",
-    "flagUrl": "https://flagcdn.com/w320/sn.png"
+    "name": "Mirassol",
+    "code": "MIR",
+    "flagUrl": "https://placehold.co/80x64/059669/ffffff?text=MIR"
   },
   {
-    "name": "Spain",
-    "code": "ESP",
-    "flagUrl": "https://flagcdn.com/w320/es.png"
+    "name": "Palmeiras",
+    "code": "PAL",
+    "flagUrl": "https://placehold.co/80x64/059669/ffffff?text=PAL"
   },
   {
-    "name": "United States",
-    "code": "USA",
-    "flagUrl": "https://flagcdn.com/w320/us.png"
+    "name": "Red Bull Bragantino",
+    "code": "RBB",
+    "flagUrl": "https://placehold.co/80x64/059669/ffffff?text=RBB"
   },
   {
-    "name": "Uruguay",
-    "code": "URU",
-    "flagUrl": "https://flagcdn.com/w320/uy.png"
+    "name": "Remo",
+    "code": "REM",
+    "flagUrl": "https://placehold.co/80x64/059669/ffffff?text=REM"
+  },
+  {
+    "name": "Santos",
+    "code": "SAN",
+    "flagUrl": "https://placehold.co/80x64/059669/ffffff?text=SAN"
+  },
+  {
+    "name": "Sao Paulo",
+    "code": "SAO",
+    "flagUrl": "https://placehold.co/80x64/059669/ffffff?text=SAO"
+  },
+  {
+    "name": "Vasco",
+    "code": "VAS",
+    "flagUrl": "https://placehold.co/80x64/059669/ffffff?text=VAS"
+  },
+  {
+    "name": "Vitoria",
+    "code": "VIT",
+    "flagUrl": "https://placehold.co/80x64/059669/ffffff?text=VIT"
   }
 ]

@@ -9,7 +9,7 @@ function TeamFlag({ team }: { team: MatchTeamSummary }) {
   if (team.flagUrl) {
     return (
       <img
-        alt={`Bandeira de ${team.name}`}
+        alt={`Escudo de ${team.name}`}
         className="h-8 w-10 rounded border border-slate-200 object-cover dark:border-slate-700"
         loading="lazy"
         src={team.flagUrl}
@@ -19,7 +19,7 @@ function TeamFlag({ team }: { team: MatchTeamSummary }) {
 
   return (
     <span
-      aria-label={`Bandeira nao informada para ${team.name}`}
+      aria-label={`Escudo nao informado para ${team.name}`}
       className="flex h-8 w-10 items-center justify-center rounded border border-slate-200 bg-slate-100 text-[10px] font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
       role="img"
     >

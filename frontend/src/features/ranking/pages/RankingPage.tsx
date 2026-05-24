@@ -26,7 +26,7 @@ export function RankingPage() {
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-sm font-medium uppercase tracking-normal text-emerald-700 dark:text-emerald-300">
-                Bolao Copa
+                Bolao Brasileirao
               </p>
               <h1 className="mt-1 text-2xl font-semibold tracking-normal sm:text-3xl">Ranking</h1>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">

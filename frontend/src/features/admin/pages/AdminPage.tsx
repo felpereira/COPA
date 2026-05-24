@@ -18,7 +18,7 @@ import {
   useUpdateMatchResultMutation,
 } from '../hooks/useAdminMatches'
 
-const stages: MatchStage[] = ['Groups', 'RoundOf16', 'QuarterFinals', 'SemiFinals', 'Final']
+const stages: MatchStage[] = ['Groups']
 
 type ResultRowProps = {
   match: MatchListItem
@@ -165,7 +165,7 @@ export function AdminPage() {
             </label>
 
             <label className="flex flex-col gap-1 text-sm font-medium text-slate-700 dark:text-slate-200">
-              Fase
+              Rodada
               <select
                 className="rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-950 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-50"
                 disabled={createMatchMutation.isPending}

@@ -32,11 +32,11 @@ export function MatchesPage() {
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-sm font-medium uppercase tracking-normal text-emerald-700 dark:text-emerald-300">
-                Bolao Copa
+                Bolao Brasileirao
               </p>
               <h1 className="text-2xl font-semibold tracking-normal sm:text-3xl">Partidas</h1>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                Jogos ordenados por data, com fase, status e janela de palpite.
+                Jogos da rodada 18 ordenados por data, com status e janela de palpite.
               </p>
             </div>
             <span className="text-sm font-medium text-slate-500 dark:text-slate-400">

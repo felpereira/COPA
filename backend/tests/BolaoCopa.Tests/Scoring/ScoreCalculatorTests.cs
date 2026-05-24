@@ -66,11 +66,11 @@ public sealed class ScoreCalculatorTests
 
     [Theory]
     [InlineData(Stage.Groups, 5)]
-    [InlineData(Stage.RoundOf16, 10)]
-    [InlineData(Stage.QuarterFinals, 15)]
-    [InlineData(Stage.SemiFinals, 20)]
-    [InlineData(Stage.Final, 25)]
-    public void CalculateScore_AppliesStageMultiplier(Stage stage, int expectedScore)
+    [InlineData(Stage.RoundOf16, 5)]
+    [InlineData(Stage.QuarterFinals, 5)]
+    [InlineData(Stage.SemiFinals, 5)]
+    [InlineData(Stage.Final, 5)]
+    public void CalculateScore_KeepsAllStagesAtBasePoints(Stage stage, int expectedScore)
     {
         var score = calculator.CalculateScore(2, 1, 2, 1, stage);
 

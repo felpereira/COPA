@@ -11,7 +11,7 @@ public static class OpenApiExtensions
         {
             options.SwaggerDoc("v1", new OpenApiInfo
             {
-                Title = "Bolao Copa API",
+                Title = "Bolao Brasileirao API",
                 Version = "v1"
             });
 

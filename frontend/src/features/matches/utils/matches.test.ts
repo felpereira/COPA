@@ -24,7 +24,7 @@ describe('match display helpers', () => {
   })
 
   it('maps known stage and status labels with safe fallback', () => {
-    expect(getStageLabel('RoundOf16')).toBe('Oitavas')
+    expect(getStageLabel('Groups')).toBe('Rodada 18')
     expect(getStageLabel('UnknownStage')).toBe('UnknownStage')
     expect(getStatusLabel('Finished')).toBe('Encerrada')
     expect(getStatusLabel('UnknownStatus')).toBe('UnknownStatus')

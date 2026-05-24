@@ -72,10 +72,10 @@ public sealed class ScoreCalculator
         return stage switch
         {
             Stage.Groups => 1,
-            Stage.RoundOf16 => 2,
-            Stage.QuarterFinals => 3,
-            Stage.SemiFinals => 4,
-            Stage.Final => 5,
+            Stage.RoundOf16 => 1,
+            Stage.QuarterFinals => 1,
+            Stage.SemiFinals => 1,
+            Stage.Final => 1,
             _ => throw new ArgumentOutOfRangeException(nameof(stage), stage, "Stage is not supported.")
         };
     }

@@ -12,7 +12,7 @@ public static class MatchesEndpoints
     {
         var group = app.MapGroup("/matches");
 
-        // GET /matches - lista as partidas, opcionalmente filtradas por fase e status.
+        // GET /matches - lista as partidas, opcionalmente filtradas por rodada tecnica e status.
         group.MapGet(string.Empty, async (
             string? stage,
             string? status,

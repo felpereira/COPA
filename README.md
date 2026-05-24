@@ -1,6 +1,6 @@
-# Bolao Copa
+# Bolao Brasileirao
 
-Monorepo do bolao da Copa. O estado atual cobre a base tecnica, o modelo de
+Monorepo do bolao do Brasileirao Serie A 2026. O estado atual cobre a base tecnica, o modelo de
 dominio/EF Core, a Tarefa 03 (migration inicial e seed idempotente de times e
 partidas), a Tarefa 04 (autenticacao basica com registro, login, JWT e hashing
 de senha), a Tarefa 05 (Swagger, Bearer no Swagger, FluentValidation,
@@ -162,17 +162,20 @@ roles e verificacao de e-mail.
 A API possui endpoints publicos de leitura de partidas:
 
 - `GET /matches`: lista partidas ordenadas por `matchDate`.
-- `GET /matches?stage=Groups`: filtra por fase.
+- `GET /matches?stage=Groups`: filtra pela rodada compatibilizada no campo `stage`.
 - `GET /matches?status=Scheduled`: filtra por status.
 - `GET /matches?stage=Groups&status=Scheduled`: combina filtros.
 - `GET /matches/{id}`: retorna o detalhe de uma partida ou `404` quando nao
   existe.
 
-Valores aceitos para `stage`:
+Valores aceitos para `stage` por compatibilidade tecnica:
 
 ```text
 Groups, RoundOf16, QuarterFinals, SemiFinals, Final
 ```
+
+No seed atual do Brasileirao, todos os jogos usam `Groups`, exibido no
+frontend como `Rodada 18`.
 
 Valores aceitos para `status`:
 
@@ -310,7 +313,7 @@ Regras implementadas:
 
 - Gols devem ser informados e maiores ou iguais a zero.
 - Partida inexistente retorna `404`.
-- O recalc usa `ScoreCalculator`, respeitando multiplicador por fase.
+- O recalc usa `ScoreCalculator`, com todos os jogos valendo a pontuacao base.
 - `PointsEarned` e substituido pelo novo valor calculado, nao incrementado.
 - Corrigir um resultado ja lancado recalcula todos os palpites afetados.
 - Relancar exatamente o mesmo resultado e idempotente.
@@ -450,17 +453,14 @@ Regra base nao cumulativa, sempre usando a maior categoria aplicavel:
 - gols de exatamente um time: 1 ponto
 - erro total: 0 pontos
 
-Multiplicadores por fase:
+Multiplicador:
 
-- `Groups`: x1
-- `RoundOf16`: x2
-- `QuarterFinals`: x3
-- `SemiFinals`: x4
-- `Final`: x5
+- todos os valores validos de `Stage`: x1
 
-A pontuacao final e `pontuacao base x multiplicador`. Gols negativos e `Stage`
-invalido geram `ArgumentOutOfRangeException`; resultado incompleto fica fora do
-contrato porque o metodo recebe gols finais como inteiros obrigatorios.
+A pontuacao final e a pontuacao base, sem bonus por fase/rodada. Gols
+negativos e `Stage` invalido geram `ArgumentOutOfRangeException`; resultado
+incompleto fica fora do contrato porque o metodo recebe gols finais como
+inteiros obrigatorios.
 
 Decisao temporaria: o caso ambiguo da duvida 3.1, palpite `2x1` e resultado
 `2x0`, retorna 2 pontos base por vencedor correto. Essa decisao esta coberta em
@@ -504,7 +504,7 @@ Pre-requisito: SQL Server LocalDB acessivel pela connection string
 `backend/src/BolaoCopa.Api/appsettings.json`:
 
 ```json
-"DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=BolaoCopaDb;Trusted_Connection=True;"
+"DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=BolaoBrasileiraoDb;Trusted_Connection=True;"
 ```
 
 Esse valor pode ser sobrescrito por user secrets, variavel de ambiente ou pelo
@@ -519,7 +519,7 @@ Aplicar a migration inicial e executar o seed local:
 Com connection string temporaria, sem gravar credencial no repositorio:
 
 ```powershell
-.\scripts\apply-migration-and-seed.ps1 -ConnectionString "Server=(localdb)\mssqllocaldb;Database=BolaoCopaDb;Trusted_Connection=True;"
+.\scripts\apply-migration-and-seed.ps1 -ConnectionString "Server=(localdb)\mssqllocaldb;Database=BolaoBrasileiraoDb;Trusted_Connection=True;"
 ```
 
 Comandos separados:
@@ -532,14 +532,18 @@ dotnet run --project .\backend\src\BolaoCopa.Api\BolaoCopa.Api.csproj -- --seed
 O seed le arquivos fixos em
 `backend/src/BolaoCopa.Infrastructure/Persistence/SeedData`. Ele e idempotente:
 `Team` e localizado por `Code`, e `Match` por `HomeTeamCode`, `AwayTeamCode`,
-`MatchDate` e `Stage`. O calendario e uma base fixa revisavel enquanto a fonte
-oficial permanece pendente.
+`MatchDate` e `Stage`.
+
+O seed atual troca a base de Copa por clubes do Brasileirao Serie A 2026 e
+carrega apenas a rodada 18, entre 30/05/2026 e 31/05/2026. O periodo solicitado
+foi 27/05/2026 a 03/06/2026; nao ha jogos de Serie A no seed em 03/06 porque a
+competicao para apos a rodada 18 e retorna em julho.
 
 `MatchDate` e gravado em UTC. `AllowBetUntil` tambem e gravado em UTC e segue a
 regra do seed:
 
-- `Groups`: `MatchDate - 15min`
-- demais fases: `MatchDate - 30min`
+- `Groups`/Rodada 18: `MatchDate - 15min`
+- demais valores tecnicos de `Stage`: `MatchDate - 30min`
 
 ## Frontend
 
@@ -621,10 +625,10 @@ Estrutura principal:
 - `src/features/matches/hooks/useMatches.ts`: hook TanStack Query da lista de
   partidas.
 - `src/features/matches/pages/MatchesPage.tsx`: tela responsiva de partidas.
-- `src/features/matches/components`: card, selecoes e badge da janela de
+- `src/features/matches/components`: card, clubes e badge da janela de
   palpite.
 - `src/features/matches/utils`: formatacao de data/hora, jogos do dia,
-  resultado e labels de fase/status.
+  resultado e labels de rodada/status.
 - `src/features/bets/api/betsApi.ts`: chamadas `GET /bets/me`, `POST /bets` e
   `PUT /bets/{id}`.
 - `src/features/bets/hooks/useBets.ts`: hooks TanStack Query para historico,
@@ -724,13 +728,13 @@ type MatchListItem = {
 Comportamento implementado:
 
 - a lista e ordenada por `matchDate`;
-- times exibem bandeira, nome e codigo, com fallback quando `flagUrl` faltar;
+- clubes exibem escudo, nome e codigo, com fallback quando `flagUrl` faltar;
 - `matchDate` e tratado como UTC e formatado com `Intl.DateTimeFormat`;
 - enquanto a duvida 3.4 estiver aberta, a tela usa o fuso local exibido pelo
   navegador do usuario;
 - "jogos do dia" compara a data local exibida ao usuario;
 - resultado aparece apenas quando `homeGoals` e `awayGoals` existem;
-- fase e status usam labels curtos, com fallback seguro para valores
+- rodada/status usam labels curtos, com fallback seguro para valores
   desconhecidos;
 - `isBettingOpen` vem da API e e apenas exibido como janela aberta/fechada;
 - cada partida exibe um formulario de palpite;

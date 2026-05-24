@@ -1,11 +1,11 @@
 import type { MatchStage, MatchStatus } from '../../../types/matches'
 
 const stageLabels: Record<string, string> = {
-  Groups: 'Grupos',
-  RoundOf16: 'Oitavas',
-  QuarterFinals: 'Quartas',
-  SemiFinals: 'Semifinal',
-  Final: 'Final',
+  Groups: 'Rodada 18',
+  RoundOf16: 'Rodada 18',
+  QuarterFinals: 'Rodada 18',
+  SemiFinals: 'Rodada 18',
+  Final: 'Rodada 18',
 }
 
 const statusLabels: Record<string, string> = {
